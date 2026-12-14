@@ -3,7 +3,10 @@ name = "fastapi-shopapi"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
+    "bcrypt<4.1",
     "fastapi[standard]>=0.165.2",
+    "passlib>=1.9.6",
+    "python-jose>=3.5.0",
     "sqlalchemy>=2.1.10",
 ]
 
