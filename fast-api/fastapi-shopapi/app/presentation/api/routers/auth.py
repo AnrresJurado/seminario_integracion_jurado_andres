@@ -9,10 +9,12 @@ from app.application.use_cases.auth.verify_token import VerifyTokenUseCase
 from app.domain.entities.user import User
 from app.presentation.api.dependencies import (
     get_current_user,
+    get_confirm_password_reset_use_case,
     get_login_use_case,
     get_logout_use_case,
     get_refresh_token_use_case,
     get_register_use_case,
+    get_request_password_reset_use_case,
     get_verify_token_use_case,
 )
 from app.presentation.api.schemas.auth import (
@@ -25,6 +27,12 @@ from app.presentation.api.schemas.auth import (
     TokenVerifyIn,
 )
 from app.presentation.api.schemas.user import UserOut
+
+from app.presentation.api.schemas.password_reset import PasswordResetConfirmIn, PasswordResetRequestIn
+
+from app.application.use_cases.auth.confirm_password_reset import ConfirmPasswordResetUseCase
+from app.application.use_cases.auth.request_password_reset import RequestPasswordResetUseCase
+
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -89,3 +97,20 @@ def logout(
 ) -> dict:
     mensaje = use_case.execute(payload.refresh)
     return {"message": mensaje}
+
+# app/presentation/api/routers/auth.py — se añade al final
+
+@router.post("/password-reset/")
+def request_password_reset(
+    payload: PasswordResetRequestIn,
+    use_case: RequestPasswordResetUseCase = Depends(get_request_password_reset_use_case),
+) -> dict:
+    return use_case.execute(payload.email)
+
+
+@router.post("/password-reset/confirm/")
+def confirm_password_reset(
+    payload: PasswordResetConfirmIn,
+    use_case: ConfirmPasswordResetUseCase = Depends(get_confirm_password_reset_use_case),
+) -> dict:
+    return use_case.execute(payload.uid, payload.token, payload.new_password, payload.new_password2)
