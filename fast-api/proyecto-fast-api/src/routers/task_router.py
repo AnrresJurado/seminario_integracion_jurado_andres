@@ -116,5 +116,5 @@ def get_task_by_id(task_id: int) -> dict:
 
     raise HTTPException(
         status_code=404,
-        detail="Tarea no encontrada"
+        detail="Tarea no encontradas"
     )
